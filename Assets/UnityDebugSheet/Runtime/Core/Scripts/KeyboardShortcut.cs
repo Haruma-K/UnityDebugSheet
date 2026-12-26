@@ -66,13 +66,25 @@ namespace UnityDebugSheet
             return InputAdapter.GetKeyDown(_key);
         }
 
+        private static bool? s_usesCommandKey;
+        private static bool UsesCommandKey => s_usesCommandKey ??= IsAppleOS(SystemInfo.operatingSystem);
+
+        private static bool IsAppleOS(string os)
+        {
+            return os.StartsWith("Mac", StringComparison.OrdinalIgnoreCase)
+                   || os.StartsWith("iOS", StringComparison.Ordinal)
+                   || os.StartsWith("iPad", StringComparison.Ordinal)
+                   || os.StartsWith("iPhone", StringComparison.Ordinal);
+        }
+
         private bool GetControlKey()
         {
-#if UNITY_EDITOR_WIN || UNITY_EDITOR_LINUX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX
+            if (UsesCommandKey)
+            {
+                return InputAdapter.GetKey(KeyCode.LeftCommand) || InputAdapter.GetKey(KeyCode.RightCommand);
+            }
+
             return InputAdapter.GetKey(KeyCode.LeftControl) || InputAdapter.GetKey(KeyCode.RightControl);
-#else
-            return InputAdapter.GetKey(KeyCode.LeftCommand) || InputAdapter.GetKey(KeyCode.RightCommand);
-#endif
         }
     }
 }
