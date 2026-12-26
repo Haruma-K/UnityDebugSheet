@@ -32,6 +32,11 @@ namespace UnityDebugSheet
                 button.Setup(buttonModel);
             }
 
+            // The font applied when this cell was created does not reach the buttons created here.
+            var debugSheet = DebugSheet.Of(transform);
+            if (debugSheet != null)
+                debugSheet.ApplyFont(_gridLayoutGroup.gameObject);
+
             // Height
             var buttonCount = model.Buttons.Count;
             var rowCount = Mathf.CeilToInt(buttonCount / (float) _gridLayoutGroup.constraintCount);

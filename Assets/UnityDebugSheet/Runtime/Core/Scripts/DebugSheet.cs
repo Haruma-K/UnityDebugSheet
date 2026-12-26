@@ -41,6 +41,8 @@ namespace UnityDebugSheet
         [SerializeField] private FloatingButton _floatingButton;
         [SerializeField] private Canvas _canvas;
         [SerializeField] private MultiClickEventDispatcher _openButton;
+        [SerializeField] private Font _font;
+        [SerializeField] private float _fontSizeScale = 1f;
         private float _dpi;
         private bool _isInitialized;
         private PreloadedAssetLoader _preloadedAssetLoader;
@@ -89,6 +91,7 @@ namespace UnityDebugSheet
             _backButton.interactable = false;
             SetBackButtonVisibility(0.0f);
             _balloonButton.Initialize(_canvas);
+            ApplyFont(gameObject);
 
             if (_singleton)
             {
@@ -212,6 +215,23 @@ namespace UnityDebugSheet
             }
 
             return null;
+        }
+
+        internal void ApplyFont(GameObject root)
+        {
+            // Not multiplying by a scale of 1: a scale that is only approximately 1 would round a font size down.
+            var scalesFontSize = !Mathf.Approximately(_fontSizeScale, 1f);
+            if (_font == null && !scalesFontSize)
+                return;
+
+            foreach (var text in root.GetComponentsInChildren<Text>(true))
+            {
+                if (_font != null)
+                    text.font = _font;
+
+                if (scalesFontSize)
+                    text.fontSize = Mathf.FloorToInt(text.fontSize * _fontSizeScale);
+            }
         }
 
         public TInitialPage Initialize<TInitialPage>(string titleOverride = null,

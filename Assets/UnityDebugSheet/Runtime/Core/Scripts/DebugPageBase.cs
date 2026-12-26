@@ -92,7 +92,14 @@ namespace UnityDebugSheet
                 pool = new ObjectPool<GameObject>(() =>
                 {
                     var prefab = _prefabContainer.GetPrefab(prefabKey);
-                    return Instantiate(prefab);
+                    // Not Instantiate(prefab): the recycler view sets up a cell before placing it, and a cell
+                    // outside the page cannot find its debug sheet during that setup.
+                    var cell = Instantiate(prefab, _poolRoot.transform);
+                    var debugSheet = DebugSheet.Of(transform);
+                    if (debugSheet != null)
+                        debugSheet.ApplyFont(cell);
+
+                    return cell;
                 });
                 _prefabPools.Add(prefabKey, pool);
             }
