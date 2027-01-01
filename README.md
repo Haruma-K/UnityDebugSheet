@@ -44,6 +44,7 @@ Hierarchical debug menu system for Unity that makes it easy to create intuitive 
   - [Work within the safe area](#work-within-the-safe-area)
   - [Change the min/max size of the debug menu](#change-the-minmax-size-of-the-debug-menu)
   - [Customize the look](#customize-the-look)
+    - [Font settings](#font-settings)
   - [Pop multiple screens at once](#pop-multiple-screens-at-once)
   - [Extending Built-in Cell Prefabs](#extending-built-in-cell-prefabs)
 - [Extension Packages](#extension-packages)
