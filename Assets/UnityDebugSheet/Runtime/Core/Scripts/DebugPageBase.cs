@@ -22,6 +22,7 @@ namespace UnityDebugSheet
         private bool _addedOrRemovedInThisFrame;
 
         private int _currentItemId;
+        private DebugSheetFontSettings _fontSettings;
         private string _overrideTitle;
         private GameObject _poolRoot;
         private PrefabContainer _prefabContainer;
@@ -84,6 +85,11 @@ namespace UnityDebugSheet
 #endif
         }
 
+        internal void SetFontSettings(DebugSheetFontSettings settings)
+        {
+            _fontSettings = settings;
+        }
+
         GameObject IRecyclerViewCellProvider.GetCell(int dataIndex)
         {
             var prefabKey = _itemInfos[dataIndex].PrefabKey;
@@ -92,12 +98,9 @@ namespace UnityDebugSheet
                 pool = new ObjectPool<GameObject>(() =>
                 {
                     var prefab = _prefabContainer.GetPrefab(prefabKey);
-                    // Not Instantiate(prefab): the recycler view sets up a cell before placing it, and a cell
-                    // outside the page cannot find its debug sheet during that setup.
-                    var cell = Instantiate(prefab, _poolRoot.transform);
-                    var debugSheet = DebugSheet.Of(transform);
-                    if (debugSheet != null)
-                        debugSheet.ApplyFont(cell);
+                    var cell = Instantiate(prefab);
+                    if (_fontSettings != null && cell.GetComponent<ICell>() is IFontApplicable applicable)
+                        applicable.ApplyFont(_fontSettings);
 
                     return cell;
                 });

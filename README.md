@@ -547,6 +547,25 @@ Unity Debug Sheet consists of uGUI, so you can freely customize the look by adju
 The design of each cell can be freely customized by creating a custom cell.
 See the Custom Cells section for more information on this.
 
+#### Font settings
+To display Japanese or other characters missing from the default font on WebGL, select a **Font** that includes those characters in the **DebugSheet** Inspector.
+**Font Size Scale** multiplies the font size set on each text component. If a font has a large line height and the text gets clipped, lower the scale. For example, try `0.85` for Noto Sans JP.
+
+These settings apply to the page title, floating button, balloon button, and built-in cells, even if you replace the built-in cell prefabs.
+For `Text` components placed directly on a custom page prefab, set the font and size on the prefab itself.
+
+To use these settings in a custom cell, implement `IFontApplicable` and call `ApplyTo` only for the text components you want to change.
+For example, add `IFontApplicable` to the `CustomTextCell` class in [Custom Cells](#custom-cells) and add this method.
+
+```cs
+void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+{
+    settings.ApplyTo(_text);
+}
+```
+
+When font settings are enabled, Unity Debug Sheet calls this method once before the first `SetModel` call. Reusing a cell from the pool preserves its font size.
+
 ### Pop multiple screens at once
 You can pop multiple pages at once.
 To do this, specify the number of pages to be popped in the second argument of `DebugSheet.PopPage()`.

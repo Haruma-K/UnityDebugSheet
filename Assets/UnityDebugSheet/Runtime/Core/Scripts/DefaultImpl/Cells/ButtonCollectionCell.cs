@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class ButtonCollectionCell : Cell<ButtonCollectionCellModel>
+    public sealed class ButtonCollectionCell : Cell<ButtonCollectionCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
@@ -12,6 +12,13 @@ namespace UnityDebugSheet
         [SerializeField] private GridLayoutGroup _gridLayoutGroup;
 
         public CollectionButton buttonPrefab;
+
+        private DebugSheetFontSettings _fontSettings;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            _fontSettings = settings;
+        }
 
         protected override void SetModel(ButtonCollectionCellModel model)
         {
@@ -29,13 +36,11 @@ namespace UnityDebugSheet
             foreach (var buttonModel in model.Buttons)
             {
                 var button = Instantiate(buttonPrefab, _gridLayoutGroup.transform);
+                if (_fontSettings != null)
+                    button.ApplyFont(_fontSettings);
+
                 button.Setup(buttonModel);
             }
-
-            // The font applied when this cell was created does not reach the buttons created here.
-            var debugSheet = DebugSheet.Of(transform);
-            if (debugSheet != null)
-                debugSheet.ApplyFont(_gridLayoutGroup.gameObject);
 
             // Height
             var buttonCount = model.Buttons.Count;

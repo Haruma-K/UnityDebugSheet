@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class ButtonCell : Cell<ButtonCellModel>
+    public sealed class ButtonCell : Cell<ButtonCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
@@ -14,6 +14,11 @@ namespace UnityDebugSheet
         public CellTexts cellTexts;
         public Image arrow;
         public Button button;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(ButtonCellModel model)
         {

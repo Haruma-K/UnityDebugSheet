@@ -41,9 +41,15 @@ namespace UnityDebugSheet
         [SerializeField] private FloatingButton _floatingButton;
         [SerializeField] private Canvas _canvas;
         [SerializeField] private MultiClickEventDispatcher _openButton;
+
+        [Tooltip("Choose a font that supports the characters you need, such as Japanese on WebGL.")]
         [SerializeField] private Font _font;
-        [SerializeField] private float _fontSizeScale = 1f;
+
+        [Tooltip("Reduce this scale for fonts with a large line height to prevent clipping.")]
+        [SerializeField] [Min(0.01f)] private float _fontSizeScale = 1f;
+
         private float _dpi;
+        private DebugSheetFontSettings _fontSettings;
         private bool _isInitialized;
         private PreloadedAssetLoader _preloadedAssetLoader;
 
@@ -91,7 +97,15 @@ namespace UnityDebugSheet
             _backButton.interactable = false;
             SetBackButtonVisibility(0.0f);
             _balloonButton.Initialize(_canvas);
-            ApplyFont(gameObject);
+
+            if (_font != null || !Mathf.Approximately(_fontSizeScale, 1f))
+            {
+                _fontSettings = new DebugSheetFontSettings(_font, _fontSizeScale);
+                _fontSettings.ApplyTo(_enterTitleText);
+                _fontSettings.ApplyTo(_exitTitleText);
+                _floatingButton.ApplyFont(_fontSettings);
+                _balloonButton.ApplyFont(_fontSettings);
+            }
 
             if (_singleton)
             {
@@ -217,23 +231,6 @@ namespace UnityDebugSheet
             return null;
         }
 
-        internal void ApplyFont(GameObject root)
-        {
-            // Not multiplying by a scale of 1: a scale that is only approximately 1 would round a font size down.
-            var scalesFontSize = !Mathf.Approximately(_fontSizeScale, 1f);
-            if (_font == null && !scalesFontSize)
-                return;
-
-            foreach (var text in root.GetComponentsInChildren<Text>(true))
-            {
-                if (_font != null)
-                    text.font = _font;
-
-                if (scalesFontSize)
-                    text.fontSize = Mathf.FloorToInt(text.fontSize * _fontSizeScale);
-            }
-        }
-
         public TInitialPage Initialize<TInitialPage>(string titleOverride = null,
             Action<(string pageId, TInitialPage page)> onLoad = null, string pageId = null)
             where TInitialPage : DebugPageBase
@@ -315,6 +312,7 @@ namespace UnityDebugSheet
             return _pageContainer.Push(pageType, prefabName, playAnimation, pageId: pageId, onLoad: x =>
             {
                 var debugPage = (DebugPageBase)x.page;
+                debugPage.SetFontSettings(_fontSettings);
                 if (titleOverride != null)
                     debugPage.SetTitle(titleOverride);
 

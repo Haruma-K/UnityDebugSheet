@@ -42,6 +42,11 @@ namespace UnityDebugSheet
             _backdropButton.onClick.RemoveListener(OnBackdropButtonClicked);
         }
 
+        internal void ApplyFont(DebugSheetFontSettings settings)
+        {
+            settings.ApplyTo(_balloonText);
+        }
+
         public void Initialize(Canvas canvas)
         {
             _rectTrans = (RectTransform)transform;

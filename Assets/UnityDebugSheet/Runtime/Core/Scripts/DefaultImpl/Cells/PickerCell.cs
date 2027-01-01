@@ -10,7 +10,7 @@ using System.Collections;
 
 namespace UnityDebugSheet
 {
-    public sealed class PickerCell : Cell<PickerCellModel>
+    public sealed class PickerCell : Cell<PickerCellModel>, IFontApplicable
     {
         [SerializeField] private CanvasGroup _contentsCanvasGroup;
 
@@ -19,6 +19,11 @@ namespace UnityDebugSheet
         public Button button;
 
         private PickingPage _pickingPage;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(PickerCellModel model)
         {

@@ -11,7 +11,7 @@ using System.Collections;
 
 namespace UnityDebugSheet
 {
-    public sealed class MultiPickerCell : Cell<MultiPickerCellModel>
+    public sealed class MultiPickerCell : Cell<MultiPickerCellModel>, IFontApplicable
     {
         [SerializeField] private CanvasGroup _contentsCanvasGroup;
 
@@ -20,6 +20,11 @@ namespace UnityDebugSheet
         public Button button;
 
         private MultiPickingPage _pickingPage;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(MultiPickerCellModel model)
         {
