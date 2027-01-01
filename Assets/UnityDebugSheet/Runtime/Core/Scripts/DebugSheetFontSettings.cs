@@ -25,13 +25,15 @@ namespace UnityDebugSheet
             if (Font != null)
                 text.font = Font;
 
-            if (!Mathf.Approximately(FontSizeScale, 1f))
+            var scaleFontSize = !Mathf.Approximately(FontSizeScale, 1f);
+            if (scaleFontSize)
                 text.fontSize = Mathf.FloorToInt(text.fontSize * FontSizeScale);
 
-            if (Font == null)
+            var scaledUp = scaleFontSize && FontSizeScale > 1f;
+            if (text.font == null || (Font == null && !scaledUp))
                 return;
 
-            // A taller font can be truncated entirely if the rect cannot fit even one line.
+            // Changing the font or increasing its size can hide all text if one line no longer fits.
             var settings = text.GetGenerationSettings(Vector2.zero);
             settings.horizontalOverflow = HorizontalWrapMode.Overflow;
             var lineHeight = Mathf.Ceil(
