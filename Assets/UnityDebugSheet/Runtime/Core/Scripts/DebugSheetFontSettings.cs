@@ -27,6 +27,19 @@ namespace UnityDebugSheet
 
             if (!Mathf.Approximately(FontSizeScale, 1f))
                 text.fontSize = Mathf.FloorToInt(text.fontSize * FontSizeScale);
+
+            if (Font == null)
+                return;
+
+            // A taller font can be truncated entirely if the rect cannot fit even one line.
+            var settings = text.GetGenerationSettings(Vector2.zero);
+            settings.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var lineHeight = Mathf.Ceil(
+                text.cachedTextGeneratorForLayout.GetPreferredHeight("Ag", settings) / text.pixelsPerUnit);
+
+            var rect = text.rectTransform;
+            if (rect.rect.height < lineHeight)
+                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, lineHeight);
         }
     }
 }
