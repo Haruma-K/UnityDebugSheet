@@ -549,14 +549,13 @@ The design of each cell can be freely customized by creating a custom cell.
 See the Custom Cells section for more information on this.
 
 #### Font settings
-To display Japanese or other characters missing from the default font on WebGL, select a **Font** that includes those characters in the **DebugSheet** Inspector.
-**Font Size Scale** multiplies the font size set on each text component. If a font has a large line height and the text gets clipped, lower the scale. For example, try `0.85` for Noto Sans JP.
+In the **DebugSheet** Inspector, set **Font** to apply the selected font to all cells.
+**Font Size Scale** multiplies the font size set on each text component.
 
-These settings apply to the page title, floating button, balloon button, and built-in cells, even if you replace the built-in cell prefabs.
-For `Text` components placed directly on a custom page prefab, set the font and size on the prefab itself.
+These settings also apply to the page title, floating button, balloon button, and replacement prefabs for built-in cells.
+They do not apply to `Text` components placed directly on a custom page. Set their font and size on the prefab.
 
-To use these settings in a custom cell, implement `IFontApplicable` and call `ApplyTo` only for the text components you want to change.
-For example, add `IFontApplicable` to the `CustomTextCell` class in [Custom Cells](#custom-cells) and add this method.
+To apply these settings to a custom cell, implement `IFontApplicable`. This example uses `CustomTextCell` from [Custom Cells](#custom-cells).
 
 ```cs
 void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
@@ -565,7 +564,7 @@ void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
 }
 ```
 
-When font settings are enabled, Unity Debug Sheet calls this method once before the first `SetModel` call. Reusing a cell from the pool preserves its font size.
+When font settings are enabled, `ApplyFont` runs once before the first `SetModel` call.
 
 ### Pop multiple screens at once
 You can pop multiple pages at once.

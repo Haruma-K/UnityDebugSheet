@@ -547,14 +547,13 @@ Unity Debug Sheet は uGUI で構成されているので、プロパティを�
 これについての詳細はカスタムセルの項目を参照してください。
 
 #### フォント設定
-WebGL で日本語など、標準フォントでは表示できない文字を使うには、**DebugSheet** の Inspector で **Font** にその文字を含むフォントを指定します。
-**Font Size Scale** では、各テキストに設定されている文字サイズに掛ける倍率を指定します。行の高さが大きいフォントで文字が見切れる場合は、倍率を下げてください。例えば Noto Sans JP では `0.85` を試してみてください。
+**DebugSheet** の Inspector で **Font** にフォントを指定すると、すべてのセルに適用されます。
+**Font Size Scale** は、各テキストの文字サイズに掛ける倍率です。
 
-この設定はページタイトル、フローティングボタン、バルーンボタン、組み込みセルに適用されます。組み込みセルの Prefab を差し替えていても、指定したフォントが適用されます。
-カスタムページの Prefab に直接配置した `Text` は対象外です。フォントと文字サイズは Prefab 側で設定してください。
+これらの設定は、ページタイトル、フローティングボタン、バルーンボタン、差し替えた組み込みセルの Prefab にも適用されます。
+カスタムページに直接配置した `Text` は対象外です。フォントと文字サイズは Prefab 側で設定します。
 
-カスタムセルでは `IFontApplicable` を実装し、変更したいテキストだけに `ApplyTo` を呼び出します。
-例えば、[カスタムセル](#カスタムセル) の `CustomTextCell` に `IFontApplicable` を追加し、次のメソッドを実装します。
+カスタムセルに設定を適用するには、`IFontApplicable` を実装します。以下は[カスタムセル](#カスタムセル)で紹介した `CustomTextCell` の実装例です。
 
 ```cs
 void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
@@ -563,7 +562,7 @@ void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
 }
 ```
 
-フォント設定が有効な場合、このメソッドは最初の `SetModel` の前に一度だけ呼ばれます。プールからセルを再利用しても倍率は重ねて適用されません。
+フォント設定が有効な場合、`ApplyFont` は最初の `SetModel` の前に一度だけ呼ばれます。
 
 ### まとめて戻る
 複数のページをまとめて戻るには、`DebugSheet.PopPage()`の第二引数に戻る画面数を指定します。
