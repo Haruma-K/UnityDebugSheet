@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class InputFieldCell : Cell<InputFieldCellModel>
+    public sealed class InputFieldCell : Cell<InputFieldCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
@@ -14,6 +14,13 @@ namespace UnityDebugSheet
         public CellTexts cellTexts;
         public InputField inputField;
         public Text placeholder;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+            settings.ApplyTo(inputField.textComponent as Text);
+            settings.ApplyTo(placeholder);
+        }
 
         protected override void SetModel(InputFieldCellModel model)
         {

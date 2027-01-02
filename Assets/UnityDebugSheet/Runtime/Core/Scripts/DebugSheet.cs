@@ -41,7 +41,12 @@ namespace UnityDebugSheet
         [SerializeField] private FloatingButton _floatingButton;
         [SerializeField] private Canvas _canvas;
         [SerializeField] private MultiClickEventDispatcher _openButton;
+
+        [Tooltip("Choose a font that supports the characters you need, such as Japanese on WebGL.")]
+        [SerializeField] private Font _overrideFont;
+
         private float _dpi;
+        private DebugSheetFontSettings _fontSettings;
         private bool _isInitialized;
         private PreloadedAssetLoader _preloadedAssetLoader;
 
@@ -89,6 +94,15 @@ namespace UnityDebugSheet
             _backButton.interactable = false;
             SetBackButtonVisibility(0.0f);
             _balloonButton.Initialize(_canvas);
+
+            if (_overrideFont != null)
+            {
+                _fontSettings = new DebugSheetFontSettings(_overrideFont);
+                _fontSettings.ApplyTo(_enterTitleText);
+                _fontSettings.ApplyTo(_exitTitleText);
+                _floatingButton.ApplyFont(_fontSettings);
+                _balloonButton.ApplyFont(_fontSettings);
+            }
 
             if (_singleton)
             {
@@ -295,6 +309,7 @@ namespace UnityDebugSheet
             return _pageContainer.Push(pageType, prefabName, playAnimation, pageId: pageId, onLoad: x =>
             {
                 var debugPage = (DebugPageBase)x.page;
+                debugPage.SetFontSettings(_fontSettings);
                 if (titleOverride != null)
                     debugPage.SetTitle(titleOverride);
 

@@ -12,7 +12,7 @@ using System.Collections;
 
 namespace UnityDebugSheet
 {
-    public sealed class EnumMultiPickerCell : Cell<EnumMultiPickerCellModel>
+    public sealed class EnumMultiPickerCell : Cell<EnumMultiPickerCellModel>, IFontApplicable
     {
         [SerializeField] private CanvasGroup _contentsCanvasGroup;
 
@@ -24,6 +24,11 @@ namespace UnityDebugSheet
 
         private bool _isInitialized;
         private MultiPickingPage _pickingPage;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(EnumMultiPickerCellModel model)
         {

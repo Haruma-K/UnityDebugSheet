@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class SliderCell : Cell<SliderCellModel>
+    public sealed class SliderCell : Cell<SliderCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
@@ -16,6 +16,12 @@ namespace UnityDebugSheet
         public CellTexts cellTexts;
         public InputField valueField;
         public Slider slider;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+            settings.ApplyTo(valueField.textComponent as Text);
+        }
 
         protected override void SetModel(SliderCellModel model)
         {

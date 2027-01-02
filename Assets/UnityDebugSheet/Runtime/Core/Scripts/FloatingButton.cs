@@ -31,6 +31,10 @@ namespace UnityDebugSheet
             set => text.text = value;
         }
 
+        internal void ApplyFont(DebugSheetFontSettings settings)
+        {
+            settings.ApplyTo(text);
+        }
 
         private void Start()
         {

@@ -44,6 +44,7 @@ Hierarchical debug menu system for Unity that makes it easy to create intuitive 
   - [Work within the safe area](#work-within-the-safe-area)
   - [Change the min/max size of the debug menu](#change-the-minmax-size-of-the-debug-menu)
   - [Customize the look](#customize-the-look)
+    - [Bulk Font Settings](#bulk-font-settings)
   - [Pop multiple screens at once](#pop-multiple-screens-at-once)
   - [Extending Built-in Cell Prefabs](#extending-built-in-cell-prefabs)
 - [Extension Packages](#extension-packages)
@@ -546,6 +547,24 @@ Unity Debug Sheet consists of uGUI, so you can freely customize the look by adju
 
 The design of each cell can be freely customized by creating a custom cell.
 See the Custom Cells section for more information on this.
+
+#### Bulk Font Settings
+In the **DebugSheet** Inspector, set **Override Font** to apply the selected font to all cells.
+If a line is taller than the text area, the font size is reduced automatically.
+
+This setting also applies to the page title, floating button, balloon button, and replacement prefabs for built-in cells.
+It does not apply to `Text` components placed directly on a custom page. Set their font and size on the prefab.
+
+To apply this setting to a custom cell, implement `IFontApplicable`. This example uses `CustomTextCell` from [Custom Cells](#custom-cells).
+
+```cs
+void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+{
+    settings.ApplyTo(_text);
+}
+```
+
+When **Override Font** is set, `ApplyFont` runs once before the first `SetModel` call.
 
 ### Pop multiple screens at once
 You can pop multiple pages at once.

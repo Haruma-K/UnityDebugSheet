@@ -3,13 +3,18 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class LabelCell : Cell<LabelCellModel>
+    public sealed class LabelCell : Cell<LabelCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
 
         public CellIcon icon;
         public CellTexts cellTexts;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(LabelCellModel model)
         {

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class CollectionButton : MonoBehaviour
+    public sealed class CollectionButton : MonoBehaviour, IFontApplicable
     {
         [SerializeField] private Button _button;
         [SerializeField] private Text _text;
@@ -27,5 +27,10 @@ namespace UnityDebugSheet
         }
 
         public Button.ButtonClickedEvent Clicked => _button.onClick;
+
+        public void ApplyFont(DebugSheetFontSettings settings)
+        {
+            settings.ApplyTo(_text);
+        }
     }
 }

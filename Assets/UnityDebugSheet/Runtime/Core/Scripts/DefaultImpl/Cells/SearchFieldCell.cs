@@ -4,10 +4,16 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class SearchFieldCell : Cell<SearchFieldCellModel>
+    public sealed class SearchFieldCell : Cell<SearchFieldCellModel>, IFontApplicable
     {
         [SerializeField] private InputField _inputField;
         [SerializeField] private Text _placeholderText;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            settings.ApplyTo(_inputField.textComponent as Text);
+            settings.ApplyTo(_placeholderText);
+        }
 
         protected override void SetModel(SearchFieldCellModel model)
         {

@@ -22,6 +22,7 @@ namespace UnityDebugSheet
         private bool _addedOrRemovedInThisFrame;
 
         private int _currentItemId;
+        private DebugSheetFontSettings _fontSettings;
         private string _overrideTitle;
         private GameObject _poolRoot;
         private PrefabContainer _prefabContainer;
@@ -84,6 +85,11 @@ namespace UnityDebugSheet
 #endif
         }
 
+        internal void SetFontSettings(DebugSheetFontSettings settings)
+        {
+            _fontSettings = settings;
+        }
+
         GameObject IRecyclerViewCellProvider.GetCell(int dataIndex)
         {
             var prefabKey = _itemInfos[dataIndex].PrefabKey;
@@ -92,7 +98,11 @@ namespace UnityDebugSheet
                 pool = new ObjectPool<GameObject>(() =>
                 {
                     var prefab = _prefabContainer.GetPrefab(prefabKey);
-                    return Instantiate(prefab);
+                    var cell = Instantiate(prefab);
+                    if (_fontSettings != null && cell.GetComponent<ICell>() is IFontApplicable applicable)
+                        applicable.ApplyFont(_fontSettings);
+
+                    return cell;
                 });
                 _prefabPools.Add(prefabKey, pool);
             }

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class CellTexts : MonoBehaviour
+    public sealed class CellTexts : MonoBehaviour, IFontApplicable
     {
         [SerializeField] private Text _text;
         [SerializeField] private Text _subText;
@@ -44,6 +44,12 @@ namespace UnityDebugSheet
         {
             get => _subText.color;
             set => _subText.color = value;
+        }
+
+        public void ApplyFont(DebugSheetFontSettings settings)
+        {
+            settings.ApplyTo(_text);
+            settings.ApplyTo(_subText);
         }
 
         private void Start()

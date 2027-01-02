@@ -10,7 +10,7 @@ using System.Collections;
 
 namespace UnityDebugSheet
 {
-    public sealed class EnumPickerCell : Cell<EnumPickerCellModel>
+    public sealed class EnumPickerCell : Cell<EnumPickerCellModel>, IFontApplicable
     {
         [SerializeField] private CanvasGroup _contentsCanvasGroup;
 
@@ -23,6 +23,11 @@ namespace UnityDebugSheet
 
         private Type _enumType;
         private PickingPage _pickingPage;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(EnumPickerCellModel model)
         {

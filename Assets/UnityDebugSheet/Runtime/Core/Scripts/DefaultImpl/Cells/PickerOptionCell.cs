@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace UnityDebugSheet
 {
-    public sealed class PickerOptionCell : Cell<PickerOptionCellModel>
+    public sealed class PickerOptionCell : Cell<PickerOptionCellModel>, IFontApplicable
     {
         [SerializeField] private LayoutElement _layoutElement;
         [SerializeField] private RectTransform _contents;
@@ -13,6 +13,11 @@ namespace UnityDebugSheet
         public CellIcon icon;
         public CellTexts cellTexts;
         public Toggle toggle;
+
+        void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
+        {
+            cellTexts.ApplyFont(settings);
+        }
 
         protected override void SetModel(PickerOptionCellModel model)
         {
