@@ -5,13 +5,13 @@ namespace UnityDebugSheet
 {
     public sealed class DebugSheetFontSettings
     {
-        public DebugSheetFontSettings(Font font, float fontSizeScale)
+        public DebugSheetFontSettings(Font overrideFont, float fontSizeScale)
         {
-            Font = font;
+            OverrideFont = overrideFont;
             FontSizeScale = fontSizeScale;
         }
 
-        public Font Font { get; }
+        public Font OverrideFont { get; }
         public float FontSizeScale { get; }
 
         /// <summary>
@@ -22,15 +22,15 @@ namespace UnityDebugSheet
             if (text == null)
                 return;
 
-            if (Font != null)
-                text.font = Font;
+            if (OverrideFont != null)
+                text.font = OverrideFont;
 
             var scaleFontSize = !Mathf.Approximately(FontSizeScale, 1f);
             if (scaleFontSize)
                 text.fontSize = Mathf.FloorToInt(text.fontSize * FontSizeScale);
 
             var scaledUp = scaleFontSize && FontSizeScale > 1f;
-            if (text.font == null || (Font == null && !scaledUp))
+            if (text.font == null || (OverrideFont == null && !scaledUp))
                 return;
 
             // Changing the font or increasing its size can hide all text if one line no longer fits.

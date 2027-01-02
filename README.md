@@ -44,7 +44,7 @@ Hierarchical debug menu system for Unity that makes it easy to create intuitive 
   - [Work within the safe area](#work-within-the-safe-area)
   - [Change the min/max size of the debug menu](#change-the-minmax-size-of-the-debug-menu)
   - [Customize the look](#customize-the-look)
-    - [Font settings](#font-settings)
+    - [Bulk Font and Font Size Settings](#bulk-font-and-font-size-settings)
   - [Pop multiple screens at once](#pop-multiple-screens-at-once)
   - [Extending Built-in Cell Prefabs](#extending-built-in-cell-prefabs)
 - [Extension Packages](#extension-packages)
@@ -548,8 +548,8 @@ Unity Debug Sheet consists of uGUI, so you can freely customize the look by adju
 The design of each cell can be freely customized by creating a custom cell.
 See the Custom Cells section for more information on this.
 
-#### Font settings
-In the **DebugSheet** Inspector, set **Font** to apply the selected font to all cells.
+#### Bulk Font and Font Size Settings
+In the **DebugSheet** Inspector, set **Override Font** to apply the selected font to all cells.
 **Font Size Scale** multiplies the font size set on each text component.
 
 These settings also apply to the page title, floating button, balloon button, and replacement prefabs for built-in cells.

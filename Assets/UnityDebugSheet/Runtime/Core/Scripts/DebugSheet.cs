@@ -43,7 +43,7 @@ namespace UnityDebugSheet
         [SerializeField] private MultiClickEventDispatcher _openButton;
 
         [Tooltip("Choose a font that supports the characters you need, such as Japanese on WebGL.")]
-        [SerializeField] private Font _font;
+        [SerializeField] private Font _overrideFont;
 
         [Tooltip("Reduce this scale for fonts with a large line height to prevent clipping.")]
         [SerializeField] [Min(0.01f)] private float _fontSizeScale = 1f;
@@ -98,9 +98,9 @@ namespace UnityDebugSheet
             SetBackButtonVisibility(0.0f);
             _balloonButton.Initialize(_canvas);
 
-            if (_font != null || !Mathf.Approximately(_fontSizeScale, 1f))
+            if (_overrideFont != null || !Mathf.Approximately(_fontSizeScale, 1f))
             {
-                _fontSettings = new DebugSheetFontSettings(_font, _fontSizeScale);
+                _fontSettings = new DebugSheetFontSettings(_overrideFont, _fontSizeScale);
                 _fontSettings.ApplyTo(_enterTitleText);
                 _fontSettings.ApplyTo(_exitTitleText);
                 _floatingButton.ApplyFont(_fontSettings);
