@@ -5,43 +5,51 @@ namespace UnityDebugSheet
 {
     public sealed class DebugSheetFontSettings
     {
-        public DebugSheetFontSettings(Font overrideFont, float fontSizeScale)
+        private const int MaxSizeAdjustments = 32;
+
+        public DebugSheetFontSettings(Font overrideFont)
         {
             OverrideFont = overrideFont;
-            FontSizeScale = fontSizeScale;
         }
 
         public Font OverrideFont { get; }
-        public float FontSizeScale { get; }
 
         /// <summary>
-        ///     Applies the font and scales the current font size. Call once per text component.
+        ///     Applies the font and reduces its size if one line is too tall. Call once per text component.
         /// </summary>
         public void ApplyTo(Text text)
         {
-            if (text == null)
+            if (text == null || OverrideFont == null)
                 return;
 
-            if (OverrideFont != null)
-                text.font = OverrideFont;
-
-            var scaleFontSize = !Mathf.Approximately(FontSizeScale, 1f);
-            if (scaleFontSize)
-                text.fontSize = Mathf.FloorToInt(text.fontSize * FontSizeScale);
-
-            var scaledUp = scaleFontSize && FontSizeScale > 1f;
-            if (text.font == null || (OverrideFont == null && !scaledUp))
+            text.font = OverrideFont;
+            var rectHeight = text.rectTransform.rect.height;
+            // The height may be unset before layout or unconstrained.
+            if (rectHeight <= 0f)
                 return;
 
-            // Changing the font or increasing its size can hide all text if one line no longer fits.
+            var lineHeight = GetLineHeight(text);
+            if (lineHeight <= rectHeight || text.fontSize <= 1)
+                return;
+
+            var estimatedSize = Mathf.FloorToInt(text.fontSize * rectHeight / lineHeight);
+            text.fontSize = Mathf.Clamp(estimatedSize, 1, text.fontSize);
+
+            // Font metrics can round differently at the new size.
+            for (var i = 0; i < MaxSizeAdjustments; i++)
+            {
+                if (GetLineHeight(text) <= rectHeight || text.fontSize <= 1)
+                    break;
+
+                text.fontSize--;
+            }
+        }
+
+        private static float GetLineHeight(Text text)
+        {
             var settings = text.GetGenerationSettings(Vector2.zero);
             settings.horizontalOverflow = HorizontalWrapMode.Overflow;
-            var lineHeight = Mathf.Ceil(
-                text.cachedTextGeneratorForLayout.GetPreferredHeight("Ag", settings) / text.pixelsPerUnit);
-
-            var rect = text.rectTransform;
-            if (rect.rect.height < lineHeight)
-                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, lineHeight);
+            return text.cachedTextGeneratorForLayout.GetPreferredHeight("Ag", settings) / text.pixelsPerUnit;
         }
     }
 }

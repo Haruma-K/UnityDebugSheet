@@ -548,9 +548,9 @@ Unity Debug Sheet は uGUI で構成されているので、プロパティを�
 
 #### フォントと文字サイズの一括設定
 **DebugSheet** の Inspector で **Override Font** にフォントを指定すると、すべてのセルに適用されます。
-**Font Size Scale** は、各テキストの文字サイズに掛ける倍率です。
+1 行の高さがテキスト領域の高さを超える場合は、文字サイズが自動的に小さくなります。
 
-これらの設定は、ページタイトル、フローティングボタン、バルーンボタン、差し替えた組み込みセルの Prefab にも適用されます。
+この設定は、ページタイトル、フローティングボタン、バルーンボタン、差し替えた組み込みセルの Prefab にも適用されます。
 カスタムページに直接配置した `Text` は対象外です。フォントと文字サイズは Prefab 側で設定します。
 
 カスタムセルに設定を適用するには、`IFontApplicable` を実装します。以下は[カスタムセル](#カスタムセル)で紹介した `CustomTextCell` の実装例です。
@@ -562,7 +562,7 @@ void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
 }
 ```
 
-フォント設定が有効な場合、`ApplyFont` は最初の `SetModel` の前に一度だけ呼ばれます。
+**Override Font** が指定されている場合、`ApplyFont` は最初の `SetModel` の前に一度だけ呼ばれます。
 
 ### まとめて戻る
 複数のページをまとめて戻るには、`DebugSheet.PopPage()`の第二引数に戻る画面数を指定します。

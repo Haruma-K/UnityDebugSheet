@@ -550,12 +550,12 @@ See the Custom Cells section for more information on this.
 
 #### Bulk Font and Font Size Settings
 In the **DebugSheet** Inspector, set **Override Font** to apply the selected font to all cells.
-**Font Size Scale** multiplies the font size set on each text component.
+If a line is taller than the text area, the font size is reduced automatically.
 
-These settings also apply to the page title, floating button, balloon button, and replacement prefabs for built-in cells.
-They do not apply to `Text` components placed directly on a custom page. Set their font and size on the prefab.
+This setting also applies to the page title, floating button, balloon button, and replacement prefabs for built-in cells.
+It does not apply to `Text` components placed directly on a custom page. Set their font and size on the prefab.
 
-To apply these settings to a custom cell, implement `IFontApplicable`. This example uses `CustomTextCell` from [Custom Cells](#custom-cells).
+To apply this setting to a custom cell, implement `IFontApplicable`. This example uses `CustomTextCell` from [Custom Cells](#custom-cells).
 
 ```cs
 void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
@@ -564,7 +564,7 @@ void IFontApplicable.ApplyFont(DebugSheetFontSettings settings)
 }
 ```
 
-When font settings are enabled, `ApplyFont` runs once before the first `SetModel` call.
+When **Override Font** is set, `ApplyFont` runs once before the first `SetModel` call.
 
 ### Pop multiple screens at once
 You can pop multiple pages at once.
